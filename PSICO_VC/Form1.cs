@@ -21,23 +21,35 @@ namespace PSICO_VC
             cmbStatus.Text = "ATIVO";
         }
 
-        private void label1_Click(object sender, EventArgs e)
+        private bool ValidarPaciente()
         {
+            if (txtNome.Text.Trim() == "")
+            {
+                MessageBox.Show(
+                    "Nome é obrigatório."
+                );
 
-        }
+                txtNome.BackColor =
+                    Color.LightPink;
 
-        private void label1_Click_1(object sender, EventArgs e)
-        {
+                txtNome.Focus();
 
-        }
+                return false;
+            }
 
-        private void label1_Click_2(object sender, EventArgs e)
-        {
+            txtNome.BackColor =
+                Color.White;
 
+            return true;
         }
 
         private void btnSalvar_Click(object sender, EventArgs e)
         {
+            if (!ValidarPaciente())
+            {
+                return;
+            }
+
             Paciente paciente = new Paciente();
 
             paciente.Nome = txtNome.Text;
@@ -55,11 +67,6 @@ namespace PSICO_VC
                 $"CPF: {paciente.CPF}\n" +
                 $"Status: {paciente.Status}"
             );
-        }
-
-        private void frmCadPaciente_Load(object sender, EventArgs e)
-        {
-
         }
     }
 }

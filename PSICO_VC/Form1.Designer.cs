@@ -50,6 +50,7 @@
             // 
             // txtNome
             // 
+            txtNome.CharacterCasing = CharacterCasing.Upper;
             txtNome.Location = new Point(216, 31);
             txtNome.Name = "txtNome";
             txtNome.Size = new Size(572, 27);
@@ -63,7 +64,6 @@
             lblCPF.Size = new Size(36, 20);
             lblCPF.TabIndex = 2;
             lblCPF.Text = "CPF:";
-            lblCPF.Click += label1_Click;
             // 
             // lblDtNasc
             // 
@@ -73,7 +73,6 @@
             lblDtNasc.Size = new Size(148, 20);
             lblDtNasc.TabIndex = 4;
             lblDtNasc.Text = "Data de Nascimento:";
-            lblDtNasc.Click += label1_Click_1;
             // 
             // dtDtNasc
             // 
@@ -91,7 +90,6 @@
             lblStatus.Size = new Size(52, 20);
             lblStatus.TabIndex = 6;
             lblStatus.Text = "Status:";
-            lblStatus.Click += label1_Click_2;
             // 
             // cmbStatus
             // 
@@ -135,7 +133,6 @@
             Controls.Add(lblNome);
             Name = "frmCadPaciente";
             Text = "Cadastro do Paciente";
-            Load += frmCadPaciente_Load;
             ResumeLayout(false);
             PerformLayout();
         }
