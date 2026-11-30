@@ -54,7 +54,7 @@
             txtNome.Location = new Point(216, 31);
             txtNome.Name = "txtNome";
             txtNome.Size = new Size(572, 27);
-            txtNome.TabIndex = 1;
+            txtNome.TabIndex = 0;
             // 
             // lblCPF
             // 
@@ -80,7 +80,7 @@
             dtDtNasc.Location = new Point(216, 104);
             dtDtNasc.Name = "dtDtNasc";
             dtDtNasc.Size = new Size(117, 27);
-            dtDtNasc.TabIndex = 5;
+            dtDtNasc.TabIndex = 2;
             // 
             // lblStatus
             // 
@@ -97,14 +97,14 @@
             cmbStatus.Location = new Point(216, 149);
             cmbStatus.Name = "cmbStatus";
             cmbStatus.Size = new Size(151, 28);
-            cmbStatus.TabIndex = 7;
+            cmbStatus.TabIndex = 3;
             // 
             // btnSalvar
             // 
             btnSalvar.Location = new Point(75, 219);
             btnSalvar.Name = "btnSalvar";
             btnSalvar.Size = new Size(156, 56);
-            btnSalvar.TabIndex = 8;
+            btnSalvar.TabIndex = 4;
             btnSalvar.Text = "Salvar";
             btnSalvar.UseVisualStyleBackColor = true;
             btnSalvar.Click += btnSalvar_Click;
@@ -115,7 +115,7 @@
             txtCPF.Mask = "000.000.000-00";
             txtCPF.Name = "txtCPF";
             txtCPF.Size = new Size(150, 27);
-            txtCPF.TabIndex = 9;
+            txtCPF.TabIndex = 1;
             // 
             // frmCadPaciente
             // 

@@ -10,6 +10,9 @@ namespace PSICO_VC
 {
     public partial class frmCadPaciente : Form
     {
+        private const string TITULO =
+            "PSICO 1.0 - VisualCon";
+
         public frmCadPaciente()
         {
             InitializeComponent();
@@ -26,11 +29,14 @@ namespace PSICO_VC
             if (txtNome.Text.Trim() == "")
             {
                 MessageBox.Show(
-                    "Nome é obrigatório."
+                    "Nome é obrigatório.",
+                    TITULO,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
                 );
 
                 txtNome.BackColor =
-                    Color.LightPink;
+                    Color.LightCoral;
 
                 txtNome.Focus();
 
@@ -38,6 +44,26 @@ namespace PSICO_VC
             }
 
             txtNome.BackColor =
+                Color.White;
+
+            if (!txtCPF.MaskCompleted)
+            {
+                MessageBox.Show(
+                    "CPF é obrigatório.",
+                    TITULO,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                txtCPF.BackColor =
+                    Color.LightCoral;
+
+                txtCPF.Focus();
+
+                return false;
+            }
+
+            txtCPF.BackColor =
                 Color.White;
 
             return true;
@@ -52,9 +78,11 @@ namespace PSICO_VC
 
             Paciente paciente = new Paciente();
 
-            paciente.Nome = txtNome.Text;
+            paciente.Nome =
+                txtNome.Text.ToUpper();
 
-            paciente.CPF = txtCPF.Text;
+            paciente.CPF =
+                txtCPF.Text;
 
             paciente.DataNascimento =
                 dtDtNasc.Value;
