@@ -37,6 +37,8 @@
             cmbStatus = new ComboBox();
             btnSalvar = new Button();
             txtCPF = new MaskedTextBox();
+            label1 = new Label();
+            txtIdade = new TextBox();
             SuspendLayout();
             // 
             // lblNome
@@ -51,9 +53,9 @@
             // txtNome
             // 
             txtNome.CharacterCasing = CharacterCasing.Upper;
-            txtNome.Location = new Point(216, 31);
+            txtNome.Location = new Point(205, 31);
             txtNome.Name = "txtNome";
-            txtNome.Size = new Size(572, 27);
+            txtNome.Size = new Size(583, 27);
             txtNome.TabIndex = 0;
             // 
             // lblCPF
@@ -77,10 +79,11 @@
             // dtDtNasc
             // 
             dtDtNasc.Format = DateTimePickerFormat.Short;
-            dtDtNasc.Location = new Point(216, 104);
+            dtDtNasc.Location = new Point(205, 104);
             dtDtNasc.Name = "dtDtNasc";
-            dtDtNasc.Size = new Size(117, 27);
+            dtDtNasc.Size = new Size(128, 27);
             dtDtNasc.TabIndex = 2;
+            dtDtNasc.ValueChanged += dtDtNasc_ValueChanged;
             // 
             // lblStatus
             // 
@@ -94,14 +97,14 @@
             // cmbStatus
             // 
             cmbStatus.FormattingEnabled = true;
-            cmbStatus.Location = new Point(216, 149);
+            cmbStatus.Location = new Point(205, 149);
             cmbStatus.Name = "cmbStatus";
-            cmbStatus.Size = new Size(151, 28);
+            cmbStatus.Size = new Size(162, 28);
             cmbStatus.TabIndex = 3;
             // 
             // btnSalvar
             // 
-            btnSalvar.Location = new Point(75, 219);
+            btnSalvar.Location = new Point(48, 219);
             btnSalvar.Name = "btnSalvar";
             btnSalvar.Size = new Size(156, 56);
             btnSalvar.TabIndex = 4;
@@ -111,17 +114,37 @@
             // 
             // txtCPF
             // 
-            txtCPF.Location = new Point(217, 64);
+            txtCPF.Location = new Point(205, 64);
             txtCPF.Mask = "000.000.000-00";
             txtCPF.Name = "txtCPF";
-            txtCPF.Size = new Size(150, 27);
+            txtCPF.Size = new Size(162, 27);
             txtCPF.TabIndex = 1;
+            // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(367, 108);
+            label1.Name = "label1";
+            label1.Size = new Size(50, 20);
+            label1.TabIndex = 7;
+            label1.Text = "Idade:";
+            // 
+            // txtIdade
+            // 
+            txtIdade.Font = new Font("Segoe UI", 9F, FontStyle.Bold);
+            txtIdade.Location = new Point(423, 105);
+            txtIdade.Name = "txtIdade";
+            txtIdade.ReadOnly = true;
+            txtIdade.Size = new Size(365, 27);
+            txtIdade.TabIndex = 8;
             // 
             // frmCadPaciente
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(txtIdade);
+            Controls.Add(label1);
             Controls.Add(txtCPF);
             Controls.Add(btnSalvar);
             Controls.Add(cmbStatus);
@@ -148,5 +171,7 @@
         private ComboBox cmbStatus;
         private Button btnSalvar;
         private MaskedTextBox txtCPF;
+        private Label label1;
+        private TextBox txtIdade;
     }
 }

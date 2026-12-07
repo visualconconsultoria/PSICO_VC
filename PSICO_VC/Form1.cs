@@ -22,6 +22,8 @@ namespace PSICO_VC
             cmbStatus.Items.Add("ALTA");
 
             cmbStatus.Text = "ATIVO";
+
+            CalcularIdade();
         }
 
         private bool ValidarPaciente()
@@ -66,9 +68,61 @@ namespace PSICO_VC
             txtCPF.BackColor =
                 Color.White;
 
+            if (dtDtNasc.Value.Date > DateTime.Today)
+            {
+                MessageBox.Show(
+                    "Data de nascimento inválida.",
+                    TITULO,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                dtDtNasc.Focus();
+
+                return false;
+            }
+
             return true;
         }
 
+        private void CalcularIdade()
+        {
+            DateTime nascimento =
+                dtDtNasc.Value.Date;
+
+            DateTime hoje =
+                DateTime.Today;
+
+            int anos =
+                hoje.Year - nascimento.Year;
+
+            int meses =
+                hoje.Month - nascimento.Month;
+
+            int dias =
+                hoje.Day - nascimento.Day;
+
+            if (dias < 0)
+            {
+                meses--;
+
+                dias += DateTime
+                    .DaysInMonth(
+                        hoje.AddMonths(-1).Year,
+                        hoje.AddMonths(-1).Month
+                    );
+            }
+
+            if (meses < 0)
+            {
+                anos--;
+
+                meses += 12;
+            }
+
+            txtIdade.Text =
+                $"{anos} anos, {meses} meses e {dias} dias";
+        }
         private void btnSalvar_Click(object sender, EventArgs e)
         {
             if (!ValidarPaciente())
@@ -95,6 +149,11 @@ namespace PSICO_VC
                 $"CPF: {paciente.CPF}\n" +
                 $"Status: {paciente.Status}"
             );
+        }
+
+        private void dtDtNasc_ValueChanged(object sender, EventArgs e)
+        {
+            CalcularIdade();
         }
     }
 }
