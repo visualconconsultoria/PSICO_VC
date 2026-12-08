@@ -11,7 +11,7 @@ namespace PSICO_VC
     public partial class frmCadPaciente : Form
     {
         private const string TITULO =
-            "PSICO 1.0 - VisualCon";
+            "PSICO 1.0.4 - VisualCon";
 
         public frmCadPaciente()
         {
@@ -68,6 +68,26 @@ namespace PSICO_VC
             txtCPF.BackColor =
                 Color.White;
 
+            if (!CPFValido(txtCPF.Text))
+            {
+                MessageBox.Show(
+                    "CPF inválido.",
+                    TITULO,
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
+
+                txtCPF.BackColor =
+                    Color.LightCoral;
+
+                txtCPF.Focus();
+
+                return false;
+            }
+
+            txtCPF.BackColor =
+                Color.White;
+
             if (dtDtNasc.Value.Date > DateTime.Today)
             {
                 MessageBox.Show(
@@ -84,7 +104,6 @@ namespace PSICO_VC
 
             return true;
         }
-
         private void CalcularIdade()
         {
             DateTime nascimento =
@@ -122,6 +141,55 @@ namespace PSICO_VC
 
             txtIdade.Text =
                 $"{anos} anos, {meses} meses e {dias} dias";
+        }
+
+        private bool CPFValido(string cpf)
+        {
+
+            cpf = cpf.Replace(".", "")
+                     .Replace(",", "")
+                     .Replace("-", "")
+                     .Trim();
+
+            if (cpf.Length != 11)
+                return false;
+
+            if (cpf == "00000000000" ||
+                cpf == "11111111111" ||
+                cpf == "22222222222" ||
+                cpf == "33333333333" ||
+                cpf == "44444444444" ||
+                cpf == "55555555555" ||
+                cpf == "66666666666" ||
+                cpf == "77777777777" ||
+                cpf == "88888888888" ||
+                cpf == "99999999999")
+                return false;
+
+            int soma = 0;
+
+            for (int i = 0; i < 9; i++)
+            {
+                soma += (cpf[i] - '0') * (10 - i);
+            }
+
+            int resto = soma % 11;
+
+            int dv1 = resto < 2 ? 0 : 11 - resto;
+
+            soma = 0;
+
+            for (int i = 0; i < 10; i++)
+            {
+                soma += (cpf[i] - '0') * (11 - i);
+            }
+
+            resto = soma % 11;
+
+            int dv2 = resto < 2 ? 0 : 11 - resto;
+
+            return cpf[9] - '0' == dv1
+                && cpf[10] - '0' == dv2;
         }
         private void btnSalvar_Click(object sender, EventArgs e)
         {
